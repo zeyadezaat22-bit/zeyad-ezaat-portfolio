@@ -201,4 +201,60 @@ document.addEventListener("DOMContentLoaded", function () {
         heroAccent.setAttribute("data-text", heroAccent.textContent.trim());
     }
 
+    /* =========================
+       SIDEWAYS TEXT REVEAL
+       Text enters from alternating sides and exits when
+       it leaves the viewport, so the effect repeats on scroll.
+    ========================= */
+
+    const textRevealSelector = [
+        ".site-header .logo",
+        ".navigation a",
+        ".hero-content > *",
+        ".hero-bottom span",
+        ".intro-content > *",
+        ".section-heading > *",
+        ".service-card > *",
+        ".cv-content > *",
+        ".category-header h3",
+        ".category-heading h3",
+        ".category-tag",
+        ".slider-controls > *",
+        ".contact-content > *",
+        ".contact-links a",
+        ".site-footer > *"
+    ].join(",");
+
+    const textRevealItems = Array.from(document.querySelectorAll(textRevealSelector));
+    textRevealItems.forEach(function (item, index) {
+        item.classList.add("side-reveal");
+        item.classList.add(index % 2 === 0 ? "side-reveal-left" : "side-reveal-right");
+    });
+
+    if ("IntersectionObserver" in window) {
+        const textRevealObserver = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-in-view");
+                    } else {
+                        entry.target.classList.remove("is-in-view");
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            }
+        );
+
+        textRevealItems.forEach(function (item) {
+            textRevealObserver.observe(item);
+        });
+    } else {
+        textRevealItems.forEach(function (item) {
+            item.classList.add("is-in-view");
+        });
+    }
+
 });
