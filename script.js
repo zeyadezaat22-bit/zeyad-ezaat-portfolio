@@ -8,14 +8,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const navigation = document.getElementById("navigation");
 
     if (menuToggle && navigation) {
-
         menuToggle.addEventListener("click", function () {
             const isOpen = navigation.classList.toggle("active");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
         });
 
         navigation.querySelectorAll("a").forEach(function (link) {
@@ -45,12 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const sliders = document.querySelectorAll(".video-slider");
 
     sliders.forEach(function (slider) {
-
         const video = slider.querySelector(".work-video");
-        const source = video
-            ? video.querySelector("source")
-            : null;
-
+        const source = video ? video.querySelector("source") : null;
         const previousButton = slider.querySelector(".previous");
         const nextButton = slider.querySelector(".next");
         const counter = slider.querySelector(".slide-counter");
@@ -60,22 +51,13 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
             videos = JSON.parse(slider.dataset.videos);
         } catch (error) {
-            console.error(
-                "Could not read video list:",
-                error
-            );
-
+            console.error("Could not read video list:", error);
             return;
         }
 
         if (
-            !video ||
-            !source ||
-            !previousButton ||
-            !nextButton ||
-            !counter ||
-            !Array.isArray(videos) ||
-            videos.length === 0
+            !video || !source || !previousButton || !nextButton || !counter ||
+            !Array.isArray(videos) || videos.length === 0
         ) {
             console.error("Video slider setup is incomplete.");
             return;
@@ -83,52 +65,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
         let currentIndex = 0;
 
-
         function showVideo(index) {
-
-            if (index < 0 || index >= videos.length) {
-                return;
-            }
+            if (index < 0 || index >= videos.length) return;
 
             currentIndex = index;
-
             video.pause();
-
             source.src = videos[currentIndex];
-
             video.load();
 
-            counter.textContent =
-                (currentIndex + 1) + " / " + videos.length;
-
+            counter.textContent = (currentIndex + 1) + " / " + videos.length;
             previousButton.disabled = currentIndex === 0;
-
-            nextButton.disabled =
-                currentIndex === videos.length - 1;
+            nextButton.disabled = currentIndex === videos.length - 1;
 
             video.setAttribute(
                 "aria-label",
-                "Video " +
-                (currentIndex + 1) +
-                " of " +
-                videos.length
+                "Video " + (currentIndex + 1) + " of " + videos.length
             );
         }
 
-
         previousButton.addEventListener("click", function () {
-            if (currentIndex > 0) {
-                showVideo(currentIndex - 1);
-            }
+            if (currentIndex > 0) showVideo(currentIndex - 1);
         });
-
 
         nextButton.addEventListener("click", function () {
-            if (currentIndex < videos.length - 1) {
-                showVideo(currentIndex + 1);
-            }
+            if (currentIndex < videos.length - 1) showVideo(currentIndex + 1);
         });
-
 
         showVideo(0);
     });
@@ -139,26 +100,16 @@ document.addEventListener("DOMContentLoaded", function () {
     ========================= */
 
     if ("IntersectionObserver" in window) {
-
         const videoObserver = new IntersectionObserver(
             function (entries) {
-
                 entries.forEach(function (entry) {
-
                     if (!entry.isIntersecting) {
-
-                        const video =
-                            entry.target.querySelector("video");
-
-                        if (video) {
-                            video.pause();
-                        }
+                        const video = entry.target.querySelector("video");
+                        if (video) video.pause();
                     }
                 });
             },
-            {
-                threshold: 0.15
-            }
+            { threshold: 0.15 }
         );
 
         sliders.forEach(function (slider) {
@@ -172,9 +123,82 @@ document.addEventListener("DOMContentLoaded", function () {
     ========================= */
 
     const currentYear = document.getElementById("currentYear");
-
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
+    }
+
+
+    /* =========================
+       GLASS CURSOR FOLLOWER
+    ========================= */
+
+    const finePointer = window.matchMedia &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (finePointer && window.innerWidth > 700) {
+        const cursor = document.createElement("div");
+        cursor.className = "cursor-glass";
+        cursor.setAttribute("aria-hidden", "true");
+        document.body.appendChild(cursor);
+
+        let cursorX = 0;
+        let cursorY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        let frameRequested = false;
+
+        function renderCursor() {
+            cursorX += (targetX - cursorX) * 0.22;
+            cursorY += (targetY - cursorY) * 0.22;
+            cursor.style.left = cursorX + "px";
+            cursor.style.top = cursorY + "px";
+
+            if (
+                Math.abs(targetX - cursorX) > 0.1 ||
+                Math.abs(targetY - cursorY) > 0.1
+            ) {
+                requestAnimationFrame(renderCursor);
+            } else {
+                frameRequested = false;
+            }
+        }
+
+        document.addEventListener("pointermove", function (event) {
+            targetX = event.clientX;
+            targetY = event.clientY;
+            cursor.classList.add("is-visible");
+
+            if (!frameRequested) {
+                frameRequested = true;
+                requestAnimationFrame(renderCursor);
+            }
+        });
+
+        document.addEventListener("pointerleave", function () {
+            cursor.classList.remove("is-visible", "is-hovering");
+        });
+
+        const interactiveSelector =
+            "a, button, [role='button'], input, select, textarea, video, .service-card, .coming-soon-icon";
+
+        document.querySelectorAll(interactiveSelector).forEach(function (item) {
+            item.addEventListener("pointerenter", function () {
+                cursor.classList.add("is-hovering");
+            });
+            item.addEventListener("pointerleave", function () {
+                cursor.classList.remove("is-hovering");
+            });
+        });
+    }
+
+
+    /* =========================
+       VIDEO EDITOR WATER TEXT
+    ========================= */
+
+    const heroAccent = document.querySelector(".hero h1 span");
+    if (heroAccent) {
+        heroAccent.setAttribute("data-text", heroAccent.textContent.trim());
     }
 
 });
