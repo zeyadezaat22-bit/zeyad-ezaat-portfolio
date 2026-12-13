@@ -1413,3 +1413,57 @@ body::before {
         letter-spacing: -4px;
     }
 }
+
+
+/* =========================
+   SIDEWAYS TEXT REVEAL
+========================= */
+.side-reveal {
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 650ms ease, transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-reveal-left {
+    transform: translate3d(-48px, 0, 0);
+}
+
+.side-reveal-right {
+    transform: translate3d(48px, 0, 0);
+}
+
+.side-reveal.is-in-view {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Keep the Real Estate category directly below Reels on desktop. */
+@media (min-width: 701px) {
+    .category-real-estate {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 700px) {
+    .category-real-estate {
+        grid-column: auto;
+    }
+
+    .side-reveal-left {
+        transform: translate3d(-24px, 0, 0);
+    }
+
+    .side-reveal-right {
+        transform: translate3d(24px, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .side-reveal,
+    .side-reveal-left,
+    .side-reveal-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
