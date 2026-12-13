@@ -1198,134 +1198,132 @@ body::before {
     }
 }
 
-/* =========================
-   HERO REDESIGN - EDITORIAL
-========================= */
+/* ======================================================
+   HERO REDESIGN — COMPLETE OVERRIDE
+   This block is included in the full stylesheet.
+   It changes only the Hero section; all other sections
+   and existing site functionality remain untouched.
+====================================================== */
 
 .hero {
-    min-height: 720px;
+    min-height: 760px;
     height: calc(100vh - 82px);
     max-height: 950px;
-    padding: 100px 9% 110px;
+    padding: 90px 8% 110px;
     background:
-        radial-gradient(
-            circle at 82% 42%,
-            rgba(120, 188, 226, 0.20),
-            transparent 30%
-        ),
-        linear-gradient(
-            120deg,
-            #f8f5ef 0%,
-            #eee8df 55%,
-            #e7e0d6 100%
-        );
-    border-bottom: 1px solid var(--border);
+        radial-gradient(circle at 78% 43%, rgba(120, 188, 226, 0.18), transparent 34%),
+        radial-gradient(circle at 20% 82%, rgba(180, 148, 115, 0.12), transparent 38%),
+        linear-gradient(120deg, #f8f5ef 0%, #eee8df 60%, #e8e2d9 100%);
 }
 
 .hero-content {
-    max-width: 850px;
-    z-index: 2;
+    width: 58%;
+    max-width: 780px;
+    z-index: 3;
 }
 
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
+.hero .eyebrow {
+    margin-bottom: 30px;
     font-size: 11px;
     letter-spacing: 3px;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 28px;
-}
-
-.eyebrow::before {
-    content: "";
-    width: 35px;
-    height: 1px;
-    background: var(--accent);
 }
 
 .hero h1 {
-    font-size: clamp(85px, 12vw, 165px);
-    font-weight: 900;
+    font-size: clamp(90px, 10.5vw, 155px);
+    line-height: 0.79;
     letter-spacing: -10px;
-    line-height: 0.78;
+    font-weight: 900;
     color: #29251f;
 }
 
 .hero h1 span {
-    margin-top: 18px;
-    background: linear-gradient(
-        100deg,
-        #76563e,
-        #a98564,
-        #78bce2
-    );
+    display: inline-block;
+    margin-top: 15px;
+    position: relative;
+    color: transparent;
+    background: linear-gradient(110deg, #76563e 10%, #a98564 55%, #78bce2 100%);
     background-size: 200% auto;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: none;
+    animation: editorGradientFlow 8s ease-in-out infinite;
 }
 
 .hero h2 {
-    margin-top: 35px;
-    font-size: clamp(13px, 1.5vw, 18px);
-    letter-spacing: 3px;
-    font-weight: 700;
+    margin-top: 32px;
+    font-size: clamp(13px, 1.4vw, 18px);
+    letter-spacing: 2px;
     color: #514438;
 }
 
 .hero-description {
-    max-width: 470px;
+    max-width: 460px;
     margin-top: 20px;
     font-size: 15px;
     line-height: 1.9;
-    color: #766b5f;
 }
 
 .hero-buttons {
-    margin-top: 35px;
-    gap: 16px;
+    margin-top: 30px;
+    gap: 14px;
 }
 
-.hero-buttons .button {
-    min-height: 54px;
-    padding: 15px 28px;
+/* Visual panel on the right — CSS artwork, no extra image needed. */
+.hero-overlay {
+    z-index: 1;
+    background: none;
+}
+
+.hero-overlay::before {
+    content: "";
+    position: absolute;
+    width: min(36vw, 540px);
+    height: min(48vh, 420px);
+    min-height: 310px;
+    right: 8%;
+    top: 46%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(104, 83, 62, 0.25);
+    border-radius: 3px;
+    background:
+        linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,0.30) 50%, transparent 50.2%),
+        linear-gradient(0deg, transparent 49.8%, rgba(255,255,255,0.30) 50%, transparent 50.2%),
+        linear-gradient(145deg, transparent 34%, rgba(120,188,226,0.34) 35%, rgba(120,188,226,0.08) 67%, transparent 68%),
+        radial-gradient(ellipse at 68% 32%, rgba(120,188,226,0.48), transparent 55%),
+        linear-gradient(135deg, #d8d0c4, #eee9e1 48%, #c9d5d8);
+    box-shadow: 22px 22px 0 rgba(139,107,80,0.08), 0 25px 70px rgba(75,58,42,0.10);
+}
+
+.hero-overlay::after {
+    content: "01  /  CREATIVE DIRECTION";
+    position: absolute;
+    right: 8%;
+    top: calc(46% + min(24vh, 210px) + 24px);
+    color: #80664e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
 }
 
 .hero::before {
-    right: 5%;
+    content: "ZE";
+    right: 7%;
     top: 45%;
-    font-size: clamp(280px, 38vw, 570px);
-    letter-spacing: -35px;
-    color: rgba(139, 107, 80, 0.075);
+    transform: translateY(-50%);
+    font-size: clamp(250px, 30vw, 470px);
+    letter-spacing: -30px;
+    color: rgba(139,107,80,0.045);
     z-index: 0;
 }
 
-.hero::after {
-    content: "CREATIVE\A VIDEO\A PRODUCTION";
-    white-space: pre;
-    position: absolute;
-    right: 9%;
-    bottom: 115px;
-    padding: 25px 30px;
-    border: 1px solid rgba(104, 83, 62, 0.22);
-    color: rgba(104, 83, 62, 0.65);
-    font-size: 10px;
-    line-height: 2;
-    letter-spacing: 3px;
-    font-weight: 800;
-    text-align: right;
-    z-index: 1;
-}
-
 .hero-bottom {
-    left: 9%;
-    right: 9%;
-    bottom: 30px;
+    left: 8%;
+    right: 8%;
+    bottom: 28px;
+    z-index: 2;
     padding-top: 20px;
-    border-color: rgba(104, 83, 62, 0.22);
+    border-top: 1px solid rgba(104,83,62,0.22);
 }
 
 .hero-bottom span {
@@ -1334,34 +1332,38 @@ body::before {
     font-weight: 700;
 }
 
-/* TABLET */
+/* Tablet */
 @media (max-width: 1050px) {
-    .hero {
-        padding-left: 6%;
-        padding-right: 6%;
+    .hero-content {
+        width: 62%;
     }
 
-    .hero-bottom {
-        left: 6%;
-        right: 6%;
+    .hero-overlay::before {
+        right: 5%;
+        width: 34vw;
     }
 
-    .hero::after {
-        right: 6%;
+    .hero-overlay::after {
+        right: 5%;
     }
 }
 
-/* MOBILE */
+/* Mobile */
 @media (max-width: 700px) {
     .hero {
-        min-height: 720px;
+        min-height: 850px;
         height: auto;
-        padding: 100px 6% 135px;
+        max-height: none;
+        padding: 90px 6% 130px;
+    }
+
+    .hero-content {
+        width: 100%;
     }
 
     .hero h1 {
-        font-size: clamp(65px, 16vw, 105px);
-        letter-spacing: -5px;
+        font-size: clamp(68px, 16vw, 105px);
+        letter-spacing: -6px;
     }
 
     .hero h2 {
@@ -1374,20 +1376,34 @@ body::before {
         font-size: 14px;
     }
 
-    .hero::before {
-        right: -12%;
-        top: 38%;
-        font-size: 300px;
+    .hero-overlay::before {
+        width: 78%;
+        height: 230px;
+        min-height: 0;
+        right: 6%;
+        top: auto;
+        bottom: 105px;
+        transform: none;
     }
 
-    .hero::after {
-        display: none;
+    .hero-overlay::after {
+        top: auto;
+        bottom: 78px;
+        right: 6%;
+        font-size: 8px;
+    }
+
+    .hero::before {
+        top: 65%;
+        right: -10%;
+        font-size: 260px;
     }
 
     .hero-bottom {
         left: 6%;
         right: 6%;
-        bottom: 20px;
+        bottom: 18px;
+        gap: 10px;
     }
 }
 
