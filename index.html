@@ -293,96 +293,360 @@
         </section>
 
 
-<!-- WORK SECTION -->
+<!-- WORK -->
 <section class="work section-padding" id="work">
 
-    <div class="section-header">
-        <p class="section-label">MY SELECTED WORK</p>
-        <h2>Creative <span>Projects</span></h2>
+    <div class="section-heading">
+        <p class="section-label">SELECTED PROJECTS</p>
+
+        <h2>
+            My <span>Portfolio</span>
+        </h2>
+
+        <p class="section-description">
+            A selection of my video editing and creative projects.
+        </p>
     </div>
 
-    <div class="work-grid">
+    <div class="work-categories">
 
-        <!-- Advertisement -->
-        <div class="work-card">
-            <div class="work-card-content">
-                <h3>Advertisement</h3>
-                <p>Commercial Ads & Brand Videos</p>
-                <span>Coming Soon</span>
+        <!-- 01 ADVERTISEMENT -->
+        <article class="category">
+
+            <div class="category-heading">
+                <div>
+                    <span class="category-number">01</span>
+                    <h3>Advertisement</h3>
+                </div>
+
+                <span class="category-tag">COMING SOON</span>
             </div>
-        </div>
 
-        <!-- Reels & Social Media -->
-        <div class="work-card">
-            <div class="work-card-content">
-                <h3>Reels & Social Media</h3>
-                <p>Short-form Content</p>
-                <div class="work-videos">
-                    <video controls preload="metadata">
-                        <source src="https://res.cloudinary.com/meelnksg/video/upload/v1797149407/5_1.mp4" type="video/mp4">
-                    </video>
-                    <video controls preload="metadata">
-                        <source src="https://res.cloudinary.com/meelnksg/video/upload/v1792032055/1.mp4" type="video/mp4">
+            <div class="coming-soon-card">
+                <div class="coming-soon-icon">✳</div>
+
+                <p class="coming-soon-title">
+                    Something creative is coming.
+                </p>
+
+                <p class="coming-soon-description">
+                    New advertisement projects will be available here soon.
+                </p>
+
+                <span class="coming-soon-label">
+                    ADVERTISEMENT / 2026
+                </span>
+            </div>
+
+        </article>
+
+
+        <!-- 02 REELS -->
+        <article class="category">
+
+            <div class="category-heading">
+                <div>
+                    <span class="category-number">02</span>
+                    <h3>Reels</h3>
+                </div>
+
+                <span class="category-tag">SHORT-FORM VIDEO</span>
+            </div>
+
+            <div
+                class="video-slider"
+                data-videos='[
+                    "https://res.cloudinary.com/meelnksg/video/upload/v1797149407/5_1.mp4",
+                    "https://res.cloudinary.com/meelnksg/video/upload/v1792032055/1.mp4"
+                ]'
+                aria-label="Reels video portfolio"
+            >
+
+                <div class="video-frame">
+                    <video
+                        class="work-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+                        <source
+                            src="https://res.cloudinary.com/meelnksg/video/upload/v1797149407/5_1.mp4"
+                            type="video/mp4"
+                        >
                     </video>
                 </div>
-            </div>
-        </div>
 
-        <!-- Real Estate -->
-        <div class="work-card">
-            <div class="work-card-content">
-                <h3>Real Estate Videos</h3>
-                <p>Property Marketing & Showcases</p>
-                <video controls preload="metadata">
-                    <source src="https://res.cloudinary.com/meelnksg/video/upload/v1797155057/From_Klickpin.com-_Save_Stunning_summer_outfit_ideas_that_are_trending_right_now_across_Pinterest_boards_for_your_next_inspiration_board-pin-id-22.mp4" type="video/mp4">
-                </video>
-            </div>
-        </div>
+                <div class="slider-controls">
 
-        <!-- Cars -->
-        <div class="work-card">
-            <div class="work-card-content">
-                <h3>Cars</h3>
-                <p>Automotive Videos</p>
-                <video controls preload="metadata">
-                    <source src="https://res.cloudinary.com/meelnksg/video/upload/v1793442434/2car.mp4" type="video/mp4">
-                </video>
-            </div>
-        </div>
+                    <button
+                        class="slider-arrow previous"
+                        type="button"
+                        aria-label="Previous video"
+                    >
+                        &#8592;
+                    </button>
 
-        <!-- Motion Graphics -->
-        <div class="work-card">
-            <div class="work-card-content">
-                <h3>Motion Graphics</h3>
-                <p>Animation & Visual Effects</p>
-                <div class="work-videos">
-                    <video controls preload="metadata">
-                        <source src="https://res.cloudinary.com/meelnksg/video/upload/v1793459397/5m.mp4" type="video/mp4">
-                    </video>
-                    <video controls preload="metadata">
-                        <source src="https://res.cloudinary.com/meelnksg/video/upload/v1792582965/%D8%A7%D9%84%D8%A8%D8%A7%D9%83_%D8%AC%D8%B1%D9%88%D9%86%D8%AF_2_2.mp4" type="video/mp4">
+                    <span class="slide-counter">1 / 2</span>
+
+                    <button
+                        class="slider-arrow next"
+                        type="button"
+                        aria-label="Next video"
+                    >
+                        &#8594;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 03 REAL ESTATE -->
+        <article class="category">
+
+            <div class="category-heading">
+                <div>
+                    <span class="category-number">03</span>
+                    <h3>Real Estate</h3>
+                </div>
+
+                <span class="category-tag">PROPERTY VIDEOS</span>
+            </div>
+
+            <div
+                class="video-slider"
+                data-videos='[
+                    "https://res.cloudinary.com/meelnksg/video/upload/v1797155057/From_Klickpin.com-_Save_Stunning_summer_outfit_ideas_that_are_trending_right_now_across_Pinterest_boards_for_your_next_inspiration_board-pin-id-22.mp4"
+                ]'
+                aria-label="Real estate video portfolio"
+            >
+
+                <div class="video-frame">
+                    <video
+                        class="work-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+                        <source
+                            src="https://res.cloudinary.com/meelnksg/video/upload/v1797155057/From_Klickpin.com-_Save_Stunning_summer_outfit_ideas_that_are_trending_right_now_across_Pinterest_boards_for_your_next_inspiration_board-pin-id-22.mp4"
+                            type="video/mp4"
+                        >
                     </video>
                 </div>
-            </div>
-        </div>
 
-        <!-- AI Videos -->
-        <div class="work-card">
-            <div class="work-card-content">
-                <h3>AI Videos</h3>
-                <p>AI Generated Visual Content</p>
-                <span>Coming Soon</span>
-            </div>
-        </div>
+                <div class="slider-controls">
 
-        <!-- Events -->
-        <div class="work-card">
-            <div class="work-card-content">
-                <h3>Events & Concerts</h3>
-                <p>Event Highlights & Recaps</p>
-                <span>Coming Soon</span>
+                    <button
+                        class="slider-arrow previous"
+                        type="button"
+                        aria-label="Previous video"
+                    >
+                        &#8592;
+                    </button>
+
+                    <span class="slide-counter">1 / 1</span>
+
+                    <button
+                        class="slider-arrow next"
+                        type="button"
+                        aria-label="Next video"
+                    >
+                        &#8594;
+                    </button>
+
+                </div>
+
             </div>
-        </div>
+
+        </article>
+
+
+        <!-- 04 CARS -->
+        <article class="category">
+
+            <div class="category-heading">
+                <div>
+                    <span class="category-number">04</span>
+                    <h3>Cars</h3>
+                </div>
+
+                <span class="category-tag">AUTOMOTIVE</span>
+            </div>
+
+            <div
+                class="video-slider"
+                data-videos='[
+                    "https://res.cloudinary.com/meelnksg/video/upload/v1793442434/2car.mp4"
+                ]'
+                aria-label="Car video portfolio"
+            >
+
+                <div class="video-frame">
+                    <video
+                        class="work-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+                        <source
+                            src="https://res.cloudinary.com/meelnksg/video/upload/v1793442434/2car.mp4"
+                            type="video/mp4"
+                        >
+                    </video>
+                </div>
+
+                <div class="slider-controls">
+
+                    <button
+                        class="slider-arrow previous"
+                        type="button"
+                        aria-label="Previous video"
+                    >
+                        &#8592;
+                    </button>
+
+                    <span class="slide-counter">1 / 1</span>
+
+                    <button
+                        class="slider-arrow next"
+                        type="button"
+                        aria-label="Next video"
+                    >
+                        &#8594;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 05 MOTION GRAPHICS -->
+        <article class="category">
+
+            <div class="category-heading">
+                <div>
+                    <span class="category-number">05</span>
+                    <h3>Motion Graphics</h3>
+                </div>
+
+                <span class="category-tag">ANIMATION & VFX</span>
+            </div>
+
+            <div
+                class="video-slider"
+                data-videos='[
+                    "https://res.cloudinary.com/meelnksg/video/upload/v1793459397/5m.mp4",
+                    "https://res.cloudinary.com/meelnksg/video/upload/v1792582965/%D8%A7%D9%84%D8%A8%D8%A7%D9%83_%D8%AC%D8%B1%D9%88%D9%86%D8%AF_2_2.mp4"
+                ]'
+                aria-label="Motion graphics video portfolio"
+            >
+
+                <div class="video-frame">
+                    <video
+                        class="work-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+                        <source
+                            src="https://res.cloudinary.com/meelnksg/video/upload/v1793459397/5m.mp4"
+                            type="video/mp4"
+                        >
+                    </video>
+                </div>
+
+                <div class="slider-controls">
+
+                    <button
+                        class="slider-arrow previous"
+                        type="button"
+                        aria-label="Previous video"
+                    >
+                        &#8592;
+                    </button>
+
+                    <span class="slide-counter">1 / 2</span>
+
+                    <button
+                        class="slider-arrow next"
+                        type="button"
+                        aria-label="Next video"
+                    >
+                        &#8594;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 06 AI VIDEOS -->
+        <article class="category">
+
+            <div class="category-heading">
+                <div>
+                    <span class="category-number">06</span>
+                    <h3>AI Videos</h3>
+                </div>
+
+                <span class="category-tag">COMING SOON</span>
+            </div>
+
+            <div class="coming-soon-card">
+                <div class="coming-soon-icon">✳</div>
+
+                <p class="coming-soon-title">
+                    AI creativity is coming.
+                </p>
+
+                <p class="coming-soon-description">
+                    AI-generated video projects will be available here soon.
+                </p>
+
+                <span class="coming-soon-label">
+                    AI VIDEOS / 2026
+                </span>
+            </div>
+
+        </article>
+
+
+        <!-- 07 EVENTS & CONCERTS -->
+        <article class="category">
+
+            <div class="category-heading">
+                <div>
+                    <span class="category-number">07</span>
+                    <h3>Events & Concerts</h3>
+                </div>
+
+                <span class="category-tag">COMING SOON</span>
+            </div>
+
+            <div class="coming-soon-card">
+                <div class="coming-soon-icon">✳</div>
+
+                <p class="coming-soon-title">
+                    Something exciting is coming.
+                </p>
+
+                <p class="coming-soon-description">
+                    Event highlights and concert projects will be available here soon.
+                </p>
+
+                <span class="coming-soon-label">
+                    EVENTS / 2026
+                </span>
+            </div>
+
+        </article>
 
     </div>
 
