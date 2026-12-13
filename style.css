@@ -1197,3 +1197,203 @@ body::before {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================
+   HERO REDESIGN - EDITORIAL
+========================= */
+
+.hero {
+    min-height: 720px;
+    height: calc(100vh - 82px);
+    max-height: 950px;
+    padding: 100px 9% 110px;
+    background:
+        radial-gradient(
+            circle at 82% 42%,
+            rgba(120, 188, 226, 0.20),
+            transparent 30%
+        ),
+        linear-gradient(
+            120deg,
+            #f8f5ef 0%,
+            #eee8df 55%,
+            #e7e0d6 100%
+        );
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 850px;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 28px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 35px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.hero h1 {
+    font-size: clamp(85px, 12vw, 165px);
+    font-weight: 900;
+    letter-spacing: -10px;
+    line-height: 0.78;
+    color: #29251f;
+}
+
+.hero h1 span {
+    margin-top: 18px;
+    background: linear-gradient(
+        100deg,
+        #76563e,
+        #a98564,
+        #78bce2
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: none;
+}
+
+.hero h2 {
+    margin-top: 35px;
+    font-size: clamp(13px, 1.5vw, 18px);
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #514438;
+}
+
+.hero-description {
+    max-width: 470px;
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #766b5f;
+}
+
+.hero-buttons {
+    margin-top: 35px;
+    gap: 16px;
+}
+
+.hero-buttons .button {
+    min-height: 54px;
+    padding: 15px 28px;
+}
+
+.hero::before {
+    right: 5%;
+    top: 45%;
+    font-size: clamp(280px, 38vw, 570px);
+    letter-spacing: -35px;
+    color: rgba(139, 107, 80, 0.075);
+    z-index: 0;
+}
+
+.hero::after {
+    content: "CREATIVE\A VIDEO\A PRODUCTION";
+    white-space: pre;
+    position: absolute;
+    right: 9%;
+    bottom: 115px;
+    padding: 25px 30px;
+    border: 1px solid rgba(104, 83, 62, 0.22);
+    color: rgba(104, 83, 62, 0.65);
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 3px;
+    font-weight: 800;
+    text-align: right;
+    z-index: 1;
+}
+
+.hero-bottom {
+    left: 9%;
+    right: 9%;
+    bottom: 30px;
+    padding-top: 20px;
+    border-color: rgba(104, 83, 62, 0.22);
+}
+
+.hero-bottom span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero-bottom {
+        left: 6%;
+        right: 6%;
+    }
+
+    .hero::after {
+        right: 6%;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .hero {
+        min-height: 720px;
+        height: auto;
+        padding: 100px 6% 135px;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 16vw, 105px);
+        letter-spacing: -5px;
+    }
+
+    .hero h2 {
+        margin-top: 28px;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero::before {
+        right: -12%;
+        top: 38%;
+        font-size: 300px;
+    }
+
+    .hero::after {
+        display: none;
+    }
+
+    .hero-bottom {
+        left: 6%;
+        right: 6%;
+        bottom: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 60px;
+        letter-spacing: -4px;
+    }
+}
