@@ -1615,3 +1615,42 @@ body::before {
         height: 310px;
     }
 }
+
+
+/* NAME DIRECTLY ABOVE THE CENTERED PORTRAIT */
+.skills-portrait-name {
+    width: 100%;
+    margin: -8px auto 4px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.skills-portrait-name-ar {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--accent);
+    font-size: clamp(15px, 1.8vw, 20px);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.skills-portrait-name h2 {
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+}
+
+@media (max-width: 700px) {
+    .skills-portrait-name {
+        margin-top: 0;
+        margin-bottom: 4px;
+    }
+
+    .skills-portrait-name h2 {
+        font-size: clamp(28px, 8vw, 40px);
+    }
+}
